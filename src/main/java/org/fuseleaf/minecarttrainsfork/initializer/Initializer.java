@@ -40,7 +40,7 @@ public class Initializer {
                 );
 
                 AutoConfig.register(ConfigData.class, GsonConfigSerializer::new);
-                ConfigManager.setConfigData(AutoConfig.getConfigHolder(ConfigData.class).getConfig());
+                ConfigManager.setConfig(AutoConfig.getConfigHolder(ConfigData.class));
             } catch (ClassNotFoundException e) {}
         }
     }

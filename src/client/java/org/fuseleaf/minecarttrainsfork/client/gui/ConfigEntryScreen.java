@@ -1,7 +1,7 @@
 package org.fuseleaf.minecarttrainsfork.client.gui;
 
 import org.fuseleaf.minecarttrainsfork.client.extension.config.ClientConfigData;
-import org.fuseleaf.minecarttrainsfork.extension.config.ConfigData;
+import org.fuseleaf.minecarttrainsfork.client.extension.config.ConfigGuiBuilder;
 import org.fuseleaf.minecarttrainsfork.util.Constant;
 
 import me.shedaniel.autoconfig.AutoConfigClient;
@@ -50,7 +50,7 @@ public class ConfigEntryScreen extends Screen {
                 if (isMultiplayerWorld) {
                     this.minecraft.gui.setScreen(IllegalOperationScreen.get(this));
                 } else {
-                    this.minecraft.gui.setScreen(AutoConfigClient.getConfigScreen(ConfigData.class, this).get());
+                    this.minecraft.gui.setScreen(ConfigGuiBuilder.getServer().setParentScreen(this).build());
                 }
             }
         );

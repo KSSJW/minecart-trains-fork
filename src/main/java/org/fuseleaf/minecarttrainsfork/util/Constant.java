@@ -34,5 +34,14 @@ public class Constant {
         public static final String SCREEN_ILLEGAL_OPERATION_SCREEN_DESC = "screen.minecart-trains-fork.illegal_operation_screen.desc";
         public static final String SCREEN_ILLEGAL_OPERATION_SCREEN_YES = "screen.minecart-trains-fork.illegal_operation_screen.yes";
         public static final String SCREEN_ILLEGAL_OPERATION_SCREEN_NO = "screen.minecart-trains-fork.illegal_operation_screen.no";
+
+        public static final String CONFIG_TITLE_SERVER = "text.autoconfig.minecart-trains-fork-server.title";
+
+        public static final String CONFIG_CATEGORY_GENERAL = "text.autoconfig.minecart-trains-fork-server.category.general";
+        public static final String CONFIG_CATEGORY_BEHAVIOR = "minecart-trains-fork.config.category.behavior";
+
+        public static final String CONFIG_BRAKING_AFTER_SEPARATION = "text.autoconfig.minecart-trains-fork-server.option.brakingAfterSeparation";
+        public static final String CONFIG_CART_SPACING = "text.autoconfig.minecart-trains-fork-server.option.cartSpacing";
+        public static final String CONFIG_CART_SPACING_TOOLTIP = "text.autoconfig.minecart-trains-fork-server.option.cartSpacing.@Tooltip";
     }
 }
