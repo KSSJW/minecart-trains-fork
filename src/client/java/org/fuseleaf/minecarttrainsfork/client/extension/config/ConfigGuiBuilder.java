@@ -1,5 +1,6 @@
 package org.fuseleaf.minecarttrainsfork.client.extension.config;
 
+import org.fuseleaf.minecarttrainsfork.client.config.ClientConfigManager;
 import org.fuseleaf.minecarttrainsfork.config.ConfigManager;
 import org.fuseleaf.minecarttrainsfork.extension.config.ConfigData;
 import org.fuseleaf.minecarttrainsfork.util.Constant;
@@ -50,6 +51,89 @@ public class ConfigGuiBuilder {
                 );
 
                 generalCategory.addEntry(behaviorSubCategory.build());
+            }
+        }
+
+        return builder;
+    }
+
+    public static ConfigBuilder getClient() {
+        ClientConfigData config = ClientConfigManager.getConfig();
+
+        ConfigBuilder builder = ConfigBuilder.create()
+            .setTitle(Component.translatable(Constant.I18n.CONFIG_TITLE_CLIENT))
+            .setSavingRunnable(() -> ClientConfigManager.getConfigHolder().save());
+        builder.setGlobalized(true);
+        builder.setGlobalizedExpanded(false);
+        builder.transparentBackground();
+
+        ConfigEntryBuilder entryBuilder = builder.entryBuilder();
+
+        {
+            ConfigCategory generalCategory = builder.getOrCreateCategory(Component.translatable(Constant.I18n.CONFIG_CATEGORY_GENERAL));
+
+            {
+                SubCategoryBuilder chainSubCategory = entryBuilder
+                    .startSubCategory(Component.translatable(Constant.I18n.CONFIG_CATEGORY_CHAIN))
+                    .setExpanded(true);
+
+                chainSubCategory.add(
+                    entryBuilder
+                        .startBooleanToggle(Component.translatable(Constant.I18n.CONFIG_SHOW_CHAIN), config.showChain)
+                        .setDefaultValue(true)
+                        .setSaveConsumer(v -> config.showChain = v)
+                        .build()
+                );
+
+                generalCategory.addEntry(chainSubCategory.build());
+            }
+
+            {
+                SubCategoryBuilder headParticleSubCategory = entryBuilder
+                    .startSubCategory(Component.translatable(Constant.I18n.CONFIG_CATEGORY_HEAD_PARTICLE))
+                    .setExpanded(true);
+
+                headParticleSubCategory.add(
+                    entryBuilder
+                        .startBooleanToggle(Component.translatable(Constant.I18n.CONFIG_SHOW_HEAD_PARTICLE), config.showHeadParticle)
+                        .setDefaultValue(true)
+                        .setSaveConsumer(v -> config.showHeadParticle = v)
+                        .build()
+                );
+
+                generalCategory.addEntry(headParticleSubCategory.build());
+            }
+
+            {
+                SubCategoryBuilder linkParticleSubCategory = entryBuilder
+                    .startSubCategory(Component.translatable(Constant.I18n.CONFIG_CATEGORY_LINK_PARTICLE))
+                    .setExpanded(true);
+
+                linkParticleSubCategory.add(
+                    entryBuilder
+                        .startBooleanToggle(Component.translatable(Constant.I18n.CONFIG_SHOW_LINK_PARTICLE), config.showLinkParticle)
+                        .setDefaultValue(false)
+                        .setSaveConsumer(v -> config.showLinkParticle = v)
+                        .build()
+                );
+
+                generalCategory.addEntry(linkParticleSubCategory.build());
+            }
+
+            {
+                SubCategoryBuilder noticeSubCategory = entryBuilder
+                    .startSubCategory(Component.translatable(Constant.I18n.CONFIG_CATEGORY_NOTICE))
+                    .setExpanded(true);
+
+                noticeSubCategory.add(
+                    entryBuilder
+                        .startBooleanToggle(Component.translatable(Constant.I18n.CONFIG_SHOW_NOTICE), config.showNotice)
+                        .setDefaultValue(true)
+                        .setSaveConsumer(v -> config.showNotice = v)
+                        .build()
+                );
+
+                generalCategory.addEntry(noticeSubCategory.build());
             }
         }
 

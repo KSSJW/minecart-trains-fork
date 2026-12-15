@@ -6,23 +6,31 @@ import org.fuseleaf.minecarttrainsfork.client.extension.config.ClientConfigData;
 
 import org.jspecify.annotations.NonNull;
 
+import me.shedaniel.autoconfig.ConfigHolder;
+
 public class ClientConfigManager {
 
     private static ClientConfigData config;
+    private static ConfigHolder<@NonNull ClientConfigData> holder;
 
-    public static void setConfigData(ClientConfigData configData) {
-        if (configData != null) {
-            config = configData;
+    public static void setConfig(ConfigHolder<@NonNull ClientConfigData> configHolder) {
+        if (configHolder != null) {
+            config = configHolder.getConfig();
+            holder = configHolder;
         }
+    }
+
+    public static ClientConfigData getConfig() {
+        return config;
     }
 
     public static boolean isConfigAvailable() {
         return config != null;
     }
 
-    /* # Get Configuration */
-
-    /* ## General */
+    public static ConfigHolder<@NonNull ClientConfigData> getConfigHolder() {
+        return holder;
+    }
 
     public static boolean shouldShowChain() {
         return isConfigAvailable() ? config.showChain : true;
@@ -39,8 +47,6 @@ public class ClientConfigManager {
     public static boolean shouldShowNotice() {
         return isConfigAvailable() ? config.showNotice : true;
     }
-
-    /* ## Advanced */
 
     public static double getChainWidth() {
         return config.chainWidth * 0.01;

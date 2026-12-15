@@ -1,10 +1,7 @@
 package org.fuseleaf.minecarttrainsfork.client.gui;
 
-import org.fuseleaf.minecarttrainsfork.client.extension.config.ClientConfigData;
 import org.fuseleaf.minecarttrainsfork.client.extension.config.ConfigGuiBuilder;
 import org.fuseleaf.minecarttrainsfork.util.Constant;
-
-import me.shedaniel.autoconfig.AutoConfigClient;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
@@ -61,7 +58,7 @@ public class ConfigEntryScreen extends Screen {
         Builder<?> clientButtonBuilder = Button.builder(
             clientComponent.withStyle(ChatFormatting.GREEN),
             button -> {
-                this.minecraft.gui.setScreen(AutoConfigClient.getConfigScreen(ClientConfigData.class, this).get());
+                this.minecraft.gui.setScreen(ConfigGuiBuilder.getClient().setParentScreen(this).build());
             }
         );
         clientButtonBuilder.bounds(w / 2 - 50, h / 2 + 25, 100, 20);

@@ -30,10 +30,6 @@ public class ConfigManager {
         return holder;
     }
 
-    /* # Get Configuration */
-
-    /* ## General */
-
     public static boolean shouldBrakingAfterSeparation() {
         return isConfigAvailable() ? config.brakingAfterSeparation : true;
     }

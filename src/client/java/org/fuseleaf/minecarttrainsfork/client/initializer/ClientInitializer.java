@@ -34,9 +34,7 @@ public class ClientInitializer {
                 );
 
                 AutoConfig.register(ClientConfigData.class, GsonConfigSerializer::new);
-                ClientConfigManager.setConfigData(
-                    AutoConfig.getConfigHolder(ClientConfigData.class).getConfig()
-                );
+                ClientConfigManager.setConfig(AutoConfig.getConfigHolder(ClientConfigData.class));
             } catch (ClassNotFoundException e) {}
         }
     }

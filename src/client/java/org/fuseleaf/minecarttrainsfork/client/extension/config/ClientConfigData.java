@@ -14,26 +14,12 @@ import net.minecraft.core.particles.SimpleParticleType;
 @Config(name = Constant.Extension.CLIENT_CONFIG_NAME)
 public class ClientConfigData implements ConfigData {
 
-    /* # General */
-
-    // Show Chain
-    @ConfigEntry.Category("general")
-    @ConfigEntry.Gui.PrefixText
     public boolean showChain = true;
 
-    // Show Head Particle
-    @ConfigEntry.Category("general")
-    @ConfigEntry.Gui.PrefixText
     public boolean showHeadParticle = true;
 
-    // Show Link Particle
-    @ConfigEntry.Category("general")
-    @ConfigEntry.Gui.PrefixText
     public boolean showLinkParticle = false;
 
-    // Show Notice
-    @ConfigEntry.Category("general")
-    @ConfigEntry.Gui.PrefixText
     public boolean showNotice = true;
 
     /* # Advanced */
